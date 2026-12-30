@@ -34,6 +34,7 @@ public class BdeSession {
     
     private String versionneu;
     private String warenEmpfNum;
+    private String initeil;
 
   //HiddenField aus Formnular
     public String getIdBu() { 
@@ -46,11 +47,15 @@ public class BdeSession {
     
 //versionneu = abas Session ID
     public String getVersionNeu() { return versionneu;} 
-	public void	setVersioNeu(String versionneu) {this.versionneu = versionneu;}    
+	public void	setVersionNeu(String versionneu) {this.versionneu = versionneu;}    
 // Warenempfänge
 	public String getWarenEmpfNum() { return warenEmpfNum;} 
 	public void	setWarenEmpfNum(String warenEmpfNum) {this.warenEmpfNum = warenEmpfNum;}
-//mitarbeiter Name
+// initeil: Wert aus abas, wird nur gemerkt und an abas zurückgegeben
+	public String getIniteil() { return initeil;}
+	public void	setIniteil(String initeil) {this.initeil = initeil;}
+
+	//mitarbeiter Name
     public String getMitarbeiter() {return mitarbeiter;} 
 	public void	setMitarbeiter(String mitarbeiter) {
 	    this.mitarbeiter = mitarbeiter; 

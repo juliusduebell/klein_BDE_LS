@@ -6,7 +6,6 @@
     if (mitarbeiter == null || mitarbeiter.trim().isEmpty()) mitarbeiter = "Mitarbeiter nicht gesetzt";
 
     String hinweis = (String) session.getAttribute("hinweisma");
-    //if (hinweis == null || hinweis.trim().isEmpty()) hinweis = "Hinweis nicht gesetzt";
 
     String prefix = (String) session.getAttribute("prefix");
     if (prefix == null || prefix.trim().isEmpty()) prefix = "prefix nicht gesetzt";
@@ -35,86 +34,239 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-    body {
-        font-family: Arial;
-        margin: 10px;
-        font-size: 20px;
-        max-width: 480px;
-        background: rgb(220, 240, 255);   /* gleiche Farbe wie Overlay.info */
-   		color: #004a99;                   /* gleiche Schriftfarbe */
+
+:root{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --border:#334155;
+    --primary:#3b82f6;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    padding:20px;
+
+    font-family:'Segoe UI',Arial,sans-serif;
+
+    background:
+        radial-gradient(circle at top right,
+        rgba(59,130,246,.2),
+        transparent 35%),
+        #0f172a;
+
+    color:white;
+}
+
+.mainCard{
+
+    max-width:750px;
+    margin:0 auto;
+
+    background:#1e293b;
+
+    border:2px solid #334155;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.5),
+        0 0 20px rgba(59,130,246,.15);
+}
+
+.logo{
+    text-align:center;
+    font-size:80px;
+    margin-bottom:10px;
+}
+
+.title{
+    text-align:center;
+    font-size:38px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.subTitle{
+    text-align:center;
+    color:#cbd5e1;
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.headerHint{
+    margin-top:15px;
+    margin-bottom:15px;
+    color:#fcd34d;
+    text-align:center;
+    font-size:20px;
+}
+
+input[type=text]{
+
+    width:100%;
+    height:95px;
+
+    background:#0b1220;
+
+    border:3px solid #3b82f6;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-size:34px;
+
+    text-align:center;
+
+    outline:none;
+}
+
+input[type=text]:focus{
+
+    box-shadow:
+       0 0 0 5px rgba(59,130,246,.2),
+       0 0 25px rgba(59,130,246,.35);
+}
+
+#messageOverlay{
+
+    display:none;
+
+    padding:18px;
+
+    margin-top:15px;
+    margin-bottom:15px;
+
+    border-radius:12px;
+
+    font-size:20px;
+}
+
+#messageOverlay.error{
+
+    background:#7f1d1d;
+
+    color:#fecaca;
+
+    border-left:6px solid #ef4444;
+}
+
+#messageOverlay.info{
+
+    background:#172554;
+
+    color:#bfdbfe;
+
+    border-left:6px solid #3b82f6;
+}
+
+.btn{
+
+    width:100%;
+
+    min-height:90px;
+
+    margin-bottom:15px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    outline:none;
+}
+
+.btn:hover,
+.btn:focus,
+.btn.active{
+
+    background:#3b82f6;
+
+    transform:scale(1.02);
+
+    box-shadow:
+        0 0 25px rgba(59,130,246,.45);
+}
+
+.footer{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-top:20px;
+
+    font-size:15px;
+}
+
+@media(max-width:720px){
+
+    .title{
+        font-size:30px;
     }
 
-    .header {
-        margin-bottom: 15px;
-        line-height: 1.4;
+    .subTitle{
+        font-size:18px;
     }
 
-    .btn {
-        display: block;
-        width: 220px;
-        padding: 12px;
-        margin: 6px 0;
-        font-size: 18px;
-        background: #e0e0e0;
-        border: none;
-        border-radius: 6px;
+    .btn{
+        min-height:80px;
+        font-size:22px;
     }
 
-    input[type=text] {
-        font-size: 20px;
-        padding: 8px;
-        width: 220px;
-        margin-bottom: 12px;
+    input[type=text]{
+        font-size:28px;
+        height:85px;
     }
+}
 
-    /* Lokales Overlay unter dem Scanner-Eingabefeld */
-    #messageOverlay {
-        background: rgba(255, 230, 230, 0.9);
-        color: #900;
-        font-size: 20px;
-        padding: 12px;
-	    border: none;	
-	    border-radius: 0;
-        display: none;
-        text-align: leftr;
-        padding-left: 6px;
-        margin-top: 10px;
-    }
-
-    #messageOverlay.error {
-        background: rgba(255, 200, 200, 0.9);
-        color: #900;
-    }
-
-    #messageOverlay.info {
-        background: rgba(220, 240, 255, 0.9);
-        color: #004a99;
-    }
-    
-    input[type=text] {
-    margin-bottom: 0px;
-	}
-	
-	#messageOverlay {
-    margin-top: 0px;
-	}
-	
-    
 </style>
-</head>	
+
+</head>
 
 <body>
 
-<% if (hinweis != null && !hinweis.trim().isEmpty()) { %>
-    <div class="header">
-        <%= hinweis %><br>
-    </div>
-<% } %>
+<div class="mainCard">
 
+    <div class="logo">📦</div>
+
+    <!--  <div class="title"> Versand </div>-->
+
+    <!--   <div class="subTitle"> Mitarbeiter: <%= mitarbeiter %></div> -->
+
+   <!--   <div class="subTitle"> WE-Nr.: <%= warenEmpfNum %> </div> --> 
+
+    <% if (hinweis != null && !hinweis.trim().isEmpty()) { %>
+        <div class="headerHint">
+            <%= hinweis %>
+        </div>
+    <% } %>
 
 <script>
 function playErrorBeep() {
@@ -128,16 +280,17 @@ function playErrorBeep() {
 
 <audio id="errorBeep" src="sounds/klingel.mp3"></audio>
 
-<button onclick="document.getElementById('errorBeep').play()">
-    Klingeln
-</button>
-
 <form action="scanCheck" method="post" autocomplete="off">
 
-    <input type="text" id="txtScannerEingabe" name="txtScannerEingabe" autocomplete="off">
+    <input
+        type="text"
+        id="txtScannerEingabe"
+        name="txtScannerEingabe"
+        autocomplete="off"
+        placeholder="Barcode scannen..." />
+
     <input type="hidden" id="hiddenIdBu" name="idBu">
 
-    <!-- Overlay direkt unter dem Scanner-Eingabefeld -->
     <div id="messageOverlay">
         <div id="messageOverlayContent"></div>
     </div>
@@ -150,14 +303,23 @@ function playErrorBeep() {
 
 </form>
 
+<div class="footer">
+    Klein BDE LS • <%= versionneu %>
+</div>
+
+</div>
+
 <script>
+
 function showMessageOverlay(html) {
+
     const overlay = document.getElementById("messageOverlay");
     const content = document.getElementById("messageOverlayContent");
 
     content.innerHTML = html;
 
     const lower = html.toLowerCase();
+
     const isError =
         lower.includes("fehler") ||
         lower.includes("error") ||
@@ -165,31 +327,35 @@ function showMessageOverlay(html) {
         lower.includes("nicht gefunden") ||
         lower.includes("abgelehnt");
 
-    overlay.classList.remove("error", "info");
+    overlay.classList.remove("error","info");
     overlay.classList.add(isError ? "error" : "info");
 
     overlay.style.display = "block";
 
-    if (isError) {
+    if(isError){
         playErrorBeep();
     }
 }
 
-function hideMessageOverlay() {
+function hideMessageOverlay(){
     document.getElementById("messageOverlay").style.display = "none";
 }
 
-const overlayText = `<%= messageOverlayText %>`;
-if (overlayText.trim() !== "") {
-    showMessageOverlay(overlayText);
+function markActiveButton(btn){
+
+    document
+        .querySelectorAll(".btn")
+        .forEach(b => b.classList.remove("active"));
+
+    if(btn && btn.classList.contains("btn")){
+        btn.classList.add("active");
+    }
 }
 
-const isZebra = navigator.userAgent.includes("Zebra") ||
-                navigator.userAgent.includes("EB");
+const overlayText = `<%= messageOverlayText %>`;
 
-if (isZebra) {
-    document.body.style.fontSize = "20px";
-    document.body.style.margin = "10px";
+if (overlayText.trim() !== "") {
+    showMessageOverlay(overlayText);
 }
 
 const input = document.getElementById("txtScannerEingabe");
@@ -203,84 +369,113 @@ const buttons = [
 ];
 
 const isValidText = t =>
-    t !== null && t !== undefined && t.trim() !== "" && t !== "null";
+    t !== null &&
+    t !== undefined &&
+    t.trim() !== "" &&
+    t !== "null";
 
 const visibleButtons = [];
 
 buttons.forEach(b => {
+
     const btn = document.getElementById(b.domId);
 
     if (btn && isValidText(b.text)) {
+
         btn.innerText = b.text;
         btn.style.display = "block";
 
         btn.addEventListener("click", () => {
+
             document.getElementById("hiddenIdBu").value = b.idBu;
             input.value = b.idBu;
             btn.form.submit();
         });
 
         visibleButtons.push(btn);
+
     } else if (btn) {
+
         btn.style.display = "none";
     }
 });
 
 if (visibleButtons.length > 0) {
+
     visibleButtons[0].focus();
+    visibleButtons[0].classList.add("active");
+
     document.getElementById("messageOverlay").style.display = "none";
+
 } else {
+
     input.focus();
 
     const overlay = document.getElementById("messageOverlay");
     const content = document.getElementById("messageOverlayContent");
 
-    // Dynamischer Text aus JSP
     content.innerHTML = `<%= messageOverlayText %>`;
 
-    // Fehlerfarben entfernen, neutrale Info-Farbe setzen
-    overlay.classList.remove("error", "info");
+    overlay.classList.remove("error","info");
     overlay.classList.add("info");
-
     overlay.style.display = "block";
 }
-
 
 input.value = "";
 
 document.addEventListener("keydown", function(e) {
 
-    if (document.getElementById("messageOverlay").style.display === "block") return;
+    if (document.getElementById("messageOverlay").style.display === "block")
+        return;
 
     const active = document.activeElement;
 
     const focusOrder = [
-        ...Array.from(document.querySelectorAll(".btn")).filter(b => b.style.display !== "none"),
+        ...Array.from(document.querySelectorAll(".btn"))
+            .filter(b => b.style.display !== "none"),
         document.getElementById("txtScannerEingabe")
     ];
 
     const index = focusOrder.indexOf(active);
+
     if (index === -1) return;
 
     if (e.key === "ArrowDown") {
+
         let next = index + 1;
         if (next >= focusOrder.length) next = 0;
+
         focusOrder[next].focus();
+        markActiveButton(focusOrder[next]);
+
         e.preventDefault();
     }
 
     if (e.key === "ArrowUp") {
+
         let prev = index - 1;
         if (prev < 0) prev = focusOrder.length - 1;
+
         focusOrder[prev].focus();
+        markActiveButton(focusOrder[prev]);
+
         e.preventDefault();
     }
 
+    if(active.id === "txtScannerEingabe"){
+
+        document
+            .querySelectorAll(".btn")
+            .forEach(b => b.classList.remove("active"));
+    }
+
     if (e.key === "Enter" && active.tagName === "BUTTON") {
+
         active.click();
         e.preventDefault();
     }
 });
+
 </script>
 
 </body>

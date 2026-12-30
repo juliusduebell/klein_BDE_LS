@@ -1,5 +1,5 @@
 /*
- * Erstellt: Julius Dübell 17.02.2028
+ * Erstellt: Julius Dübell 17.02.2026
  * - Hinzufügen von Feldern
  * */
 package kleinbdels.service;
@@ -62,6 +62,19 @@ public class EDPService {
         // Prefix setzen, damit das IS weiss was zu tun ist 
         try { edpE1.setFieldVal(0, "prefix", bde.getPrefix());
         	} catch (CantChangeFieldValException e) {System.out.println("Fehler setze Prefix  " + e.getMessage());}
+        // Warenempfänger immer mitgeben, sobald er bekannt ist (nicht leer)
+        String warenEmpfNumEingabe = bde.getWarenEmpfNum();
+        if (warenEmpfNumEingabe != null && !warenEmpfNumEingabe.trim().isEmpty()) {
+            try {edpE1.setFieldVal(0, "warenempfnum", warenEmpfNumEingabe);
+        	System.out.println("------> warenEmpfNum" + warenEmpfNumEingabe);
+            } catch (CantChangeFieldValException e) {System.out.println("Fehler setze warenempfnum  " + e.getMessage());}
+        }
+        // initeil immer mitgeben, sobald es bekannt ist (nicht leer)
+        String initeilEingabe = bde.getIniteil();
+        if (initeilEingabe != null && !initeilEingabe.trim().isEmpty()) {
+            try {edpE1.setFieldVal(0, "initeil", initeilEingabe);
+            } catch (CantChangeFieldValException e) {System.out.println("Fehler setze initeil  " + e.getMessage());}
+        }
         // Ausführen des Infosystems immer mit bstart 
         try {edpE1.setFieldVal(0, "bstart", "");
 			} catch (CantChangeFieldValException e2) {System.out.println("Fehler Startbutton: " + e2.getMessage());}	
@@ -71,7 +84,7 @@ public class EDPService {
         	 
         	// Versioneu - abas Ts  abas Id
         	String versionneu = edpE1.getFieldVal("versionneu");
-        	bde.setVersioNeu(versionneu);
+        	bde.setVersionNeu(versionneu);
         	//System.out.println("Version Neu: =======> " + versionneu);
         	
         	// Prefix : steuert das Verhalten des Infosystems KLSERFASS
@@ -84,7 +97,10 @@ public class EDPService {
         	   bde.setMitarbeiter(mitarbeiter);
         	// Warenempfänger   
         	   String warenempfnum = edpE1.getFieldVal("warenempfnum"); 
-        	bde.setWarenEmpfNum(warenempfnum);       	
+        	// Leere Antwort überschreibt den gemerkten Warenempfänger nicht
+        	if (warenempfnum != null && !warenempfnum.trim().isEmpty()) {
+        	    bde.setWarenEmpfNum(warenempfnum);
+        	}
             // Hinweis für den Mitarbeiter was zu tun ist
             String hinweisma     = edpE1.getFieldVal("hinweisma");  
             	bde.setHinweisma(hinweisma);   
@@ -125,6 +141,11 @@ public class EDPService {
             //System.out.println(messageOverlayText);
             bde.setMessageOverlayText(messageOverlayText);
             System.out.println(" messageOverlayText: " +  messageOverlayText);
+            // initeil als letztes Feld lesen; leere Antwort überschreibt den gemerkten Wert nicht
+            String initeil = edpE1.getFieldVal("initeil");
+            if (initeil != null && !initeil.trim().isEmpty()) {
+                bde.setIniteil(initeil);
+            }
             
         } catch (Exception e) {
             System.out.println("Fehler beim Lesen der Antwortfelder: " + e.getMessage());
